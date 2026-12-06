@@ -1,0 +1,63 @@
+name: Release
+run-name: Release ${{ github.ref_name }}
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toolkit-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    name: Check release commit
+    if: github.ref_type == 'tag' && !github.event.deleted
+    uses: ./.github/workflows/ci.yml
+
+  package:
+    name: Package release
+    needs: checks
+    uses: ./.github/workflows/release-preview.yml
+
+  publish:
+    name: Publish GitHub Release
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download verified release assets
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.package.outputs.artifact-id }}
+          path: ${{ runner.temp }}/toolkit-release
+          digest-mismatch: error
+
+      - name: Publish the verified ZIP and manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: ${{ runner.temp }}/toolkit-release
+        run: |
+          commit=$(jq -er '.commit' project-toolkit-files.json)
+          if [[ "$commit" != "$GITHUB_SHA" ]]; then
+            echo "Release manifest commit differs from the workflow commit." >&2
+            exit 1
+          fi
+          object=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$GITHUB_REF_NAME" --jq '.object')
+          while [[ "$(jq -r '.type' <<< "$object")" == tag ]]; do
+            tag_object=$(jq -r '.sha' <<< "$object")
+            object=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$tag_object" --jq '.object')
+          done
+          if [[ "$(jq -r '.type' <<< "$object")" != commit || "$(jq -r '.sha' <<< "$object")" != "$commit" ]]; then
+            echo "Release tag no longer points to the verified commit." >&2
+            exit 1
+          fi
+          zip_name="project-toolkit-$GITHUB_REF_NAME.zip"
+          mv project-toolkit.zip "$zip_name"
+          gh release create --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
+            "$GITHUB_REF_NAME" "$zip_name" project-toolkit-files.json

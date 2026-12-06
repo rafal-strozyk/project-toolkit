@@ -1,0 +1,20 @@
+# Prettier owns only these formats; JS/TS/Vue and data formats use ESLint.
+**/*
+!**/
+!**/*.css
+!**/*.scss
+!**/*.html
+!**/*.md
+
+.skills/upstream/
+project/
+dist/
+coverage/
+playwright-report/
+test-results/
+node_modules/
+**/node_modules/
+.idea/
+.git/
+
+.visual-artifacts/

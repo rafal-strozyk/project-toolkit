@@ -1,0 +1,7 @@
+# Co najmniej 7 dni od publikacji; brak automatycznych wyjątków.
+minimumReleaseAge: 10080
+minimumReleaseAgeIgnoreMissingTime: false
+minimumReleaseAgeStrict: true
+trustLockfile: false
+strictDepBuilds: true
+engineStrict: true

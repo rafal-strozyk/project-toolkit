@@ -1,0 +1,43 @@
+{
+  "name": "project-toolkit",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=26.13.1 <27",
+    "pnpm": "12.18.0"
+  },
+  "scripts": {
+    "check:examples": "node scripts/check-evaluations.mjs",
+    "check:types": "node scripts/check-types.mjs",
+    "check:versions": "node scripts/check-tested-versions.mjs",
+    "format:check": "prettier --check \"**/*.md\"",
+    "format:write": "prettier --write \"**/*.md\"",
+    "lint:code": "eslint --config eslint.config.js eslint.config.js \"scripts/**/*.{js,mjs,cjs,ts,mts,cts,vue}\" \"skills/**/*.{js,mjs,cjs,ts,mts,cts,vue}\" \"evaluations/**/*.{js,mjs,cjs,ts,mts,cts,vue}\" --max-warnings 0",
+    "lint:code:fix": "eslint --config eslint.config.js eslint.config.js \"scripts/**/*.{js,mjs,cjs,ts,mts,cts,vue}\" \"skills/**/*.{js,mjs,cjs,ts,mts,cts,vue}\" \"evaluations/**/*.{js,mjs,cjs,ts,mts,cts,vue}\" --fix --max-warnings 0",
+    "lint:markdown": "eslint --config eslint.config.js \"**/*.md\" --max-warnings 0",
+    "lint:markdown:fix": "eslint --config eslint.config.js \"**/*.md\" --fix --max-warnings 0",
+    "lint:staged": "lint-staged --config scripts/lint-staged.config.js",
+    "prepare": "husky",
+    "test:import": "node --test scripts/verify-import.test.mjs",
+    "test:validator": "node --test scripts/validate-skills.test.mjs",
+    "validate:skills": "node scripts/validate-skills.mjs"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "10.0.0",
+    "@playwright/test": "1.65.0",
+    "@types/node": "26.6.6",
+    "@vee-validate/zod": "4.15.1",
+    "axios": "1.21.0",
+    "eslint": "10.14.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.0",
+    "pinia": "4.1.0",
+    "prettier": "3.9.10",
+    "typescript": "6.0.3",
+    "vee-validate": "4.15.1",
+    "vue": "3.5.45",
+    "vue-tsc": "3.3.14",
+    "zod": "3.25.76"
+  }
+}

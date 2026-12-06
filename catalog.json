@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "skills": {
+    "testing": {
+      "requiredUpstream": [],
+      "variants": {
+        "vitest": [
+          "vitest"
+        ],
+        "vue": [
+          "vue-testing-best-practices"
+        ],
+        "network": [],
+        "e2e": []
+      },
+      "conventions": [
+        "references/conventions.md"
+      ],
+      "requiredSkills": []
+    },
+    "git": {
+      "requiredUpstream": [],
+      "variants": {},
+      "conventions": [
+        "references/conventions.md"
+      ],
+      "requiredSkills": []
+    },
+    "vue": {
+      "requiredUpstream": [
+        "vue-best-practices",
+        "vue-debug-guides"
+      ],
+      "variants": {
+        "project-defaults": []
+      },
+      "conventions": [
+        "references/conventions.md",
+        "references/structure.md"
+      ],
+      "requiredSkills": []
+    },
+    "api-contracts": {
+      "requiredUpstream": [],
+      "variants": {},
+      "conventions": [],
+      "requiredSkills": []
+    },
+    "axios": {
+      "requiredUpstream": [],
+      "variants": {},
+      "conventions": [],
+      "requiredSkills": [
+        "api-contracts"
+      ]
+    },
+    "orval": {
+      "requiredSkills": [
+        "api-contracts",
+        "axios"
+      ],
+      "requiredUpstream": [],
+      "variants": {},
+      "conventions": []
+    },
+    "pinia": {
+      "requiredUpstream": [
+        "vue-pinia-best-practices"
+      ],
+      "variants": {},
+      "conventions": [],
+      "requiredSkills": []
+    },
+    "vue-composables": {
+      "requiredUpstream": [
+        "create-adaptable-composable"
+      ],
+      "variants": {},
+      "conventions": [],
+      "requiredSkills": []
+    },
+    "vueuse": {
+      "requiredUpstream": [
+        "vueuse-functions"
+      ],
+      "variants": {},
+      "conventions": [],
+      "requiredSkills": []
+    },
+    "tanstack-query": {
+      "requiredUpstream": [],
+      "variants": {},
+      "conventions": [],
+      "requiredSkills": [
+        "api-contracts"
+      ]
+    },
+    "typescript": {
+      "requiredUpstream": [],
+      "variants": {},
+      "conventions": [],
+      "requiredSkills": []
+    },
+    "pnpm": {
+      "requiredUpstream": [
+        "pnpm"
+      ],
+      "variants": {},
+      "conventions": [],
+      "requiredSkills": []
+    },
+    "code-quality": {
+      "requiredUpstream": [],
+      "variants": {
+        "constants": []
+      },
+      "conventions": [
+        "references/style.md",
+        "references/constants.md"
+      ],
+      "requiredSkills": []
+    },
+    "build-tooling": {
+      "requiredUpstream": [
+        "vite"
+      ],
+      "variants": {},
+      "conventions": [],
+      "requiredSkills": []
+    },
+    "ci": {
+      "requiredUpstream": [],
+      "requiredSkills": [],
+      "variants": {},
+      "conventions": []
+    },
+    "delivery": {
+      "requiredUpstream": [],
+      "requiredSkills": [
+        "ci"
+      ],
+      "variants": {},
+      "conventions": []
+    },
+    "routing": {
+      "requiredUpstream": [
+        "vue-router-best-practices"
+      ],
+      "requiredSkills": [],
+      "variants": {},
+      "conventions": []
+    },
+    "forms": {
+      "requiredUpstream": [],
+      "requiredSkills": [],
+      "variants": {},
+      "conventions": []
+    },
+    "tailwind": {
+      "requiredUpstream": [],
+      "requiredSkills": [],
+      "variants": {},
+      "conventions": [
+        "references/theme.md"
+      ]
+    },
+    "ui-system": {
+      "requiredUpstream": [
+        "shadcn-vue"
+      ],
+      "requiredSkills": [
+        "vue"
+      ],
+      "variants": {},
+      "conventions": []
+    },
+    "feature-context": {
+      "requiredUpstream": [],
+      "requiredSkills": [],
+      "variants": {},
+      "conventions": []
+    },
+    "knowledge-maintenance": {
+      "requiredUpstream": [],
+      "requiredSkills": [],
+      "variants": {},
+      "conventions": []
+    },
+    "migration": {
+      "requiredUpstream": [],
+      "requiredSkills": [
+        "tailwind"
+      ],
+      "variants": {
+        "visual-comparison": []
+      },
+      "conventions": [
+        "references/visual-ab.md"
+      ]
+    }
+  }
+}

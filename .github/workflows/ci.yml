@@ -1,0 +1,148 @@
+name: CI
+
+on:
+  workflow_call:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HUSKY: '0'
+
+jobs:
+  quality:
+    name: Quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the toolkit
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up toolkit
+        id: setup
+        uses: ./.github/actions/setup-toolkit
+
+      - name: Check formatting
+        id: format
+        run: pnpm format:check
+
+      - name: Lint Markdown
+        id: lint_markdown
+        run: pnpm lint:markdown
+
+      - name: Lint code
+        id: lint_code
+        run: pnpm lint:code
+
+      - name: Check types
+        id: types
+        run: pnpm check:types
+
+      - name: Summarize Quality
+        if: always()
+        env:
+          SUMMARY_TITLE: Quality checks
+          SUMMARY_ROWS: |
+            Checkout|${{ steps.checkout.outcome || 'skipped' }}|Fetches the revision under test.
+            Setup and install|${{ steps.setup.outcome || 'skipped' }}|Sets up Node.js and pnpm, then installs from the toolkit lockfile.
+            Formatting|${{ steps.format.outcome || 'skipped' }}|Checks Markdown formatting with Prettier.
+            Markdown lint|${{ steps.lint_markdown.outcome || 'skipped' }}|Checks the Markdown rules configured in ESLint.
+            Code lint|${{ steps.lint_code.outcome || 'skipped' }}|Checks JavaScript, TypeScript and Vue sources with ESLint.
+            Type checking|${{ steps.types.outcome || 'skipped' }}|Checks types in the toolkit scripts and supported examples.
+        run: &summarize_checks |
+          {
+            printf '%s\n' "## $SUMMARY_TITLE" '' '| Check | What it does | Result |' '| --- | --- | --- |'
+            while IFS='|' read -r label outcome description; do
+              [[ -n "$label" ]] || continue
+              case "$outcome" in
+                success) result='✅&nbsp;Passed' ;;
+                failure) result='❌&nbsp;Failed' ;;
+                cancelled) result='⚪&nbsp;Cancelled' ;;
+                *) result='⏭️&nbsp;Skipped' ;;
+              esac
+              printf '| %s | %s | %s |\n' "$label" "$description" "$result"
+            done <<< "$SUMMARY_ROWS"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  integrity:
+    name: Integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the toolkit
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up toolkit
+        id: setup
+        uses: ./.github/actions/setup-toolkit
+
+      - name: Validate the toolkit
+        id: validate
+        run: pnpm validate:skills
+
+      - name: Test the toolkit validator
+        id: validator_tests
+        run: pnpm test:validator
+
+      - name: Test toolkit import verification
+        id: import_tests
+        run: pnpm test:import
+
+      - name: Check tested dependency versions
+        id: versions
+        run: pnpm check:versions
+
+      - name: Summarize Integrity
+        if: always()
+        env:
+          SUMMARY_TITLE: Integrity checks
+          SUMMARY_ROWS: |
+            Checkout|${{ steps.checkout.outcome || 'skipped' }}|Fetches the revision under test.
+            Setup and install|${{ steps.setup.outcome || 'skipped' }}|Sets up Node.js and pnpm, then installs from the toolkit lockfile.
+            Toolkit validation|${{ steps.validate.outcome || 'skipped' }}|Checks the skill catalog, local links and upstream snapshot integrity.
+            Validator tests|${{ steps.validator_tests.outcome || 'skipped' }}|Exercises validator rules on isolated fixtures.
+            Import verification tests|${{ steps.import_tests.outcome || 'skipped' }}|Exercises Git and release-manifest imports, including mismatched copies.
+            Tested versions|${{ steps.versions.outcome || 'skipped' }}|Compares resolved dependency versions across repository lockfiles.
+        run: *summarize_checks
+
+  examples:
+    name: Examples
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the toolkit
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up toolkit
+        id: setup
+        uses: ./.github/actions/setup-toolkit
+
+      - name: Check runnable examples
+        id: examples
+        run: pnpm check:examples
+
+      - name: Summarize Examples
+        if: always()
+        env:
+          SUMMARY_TITLE: Examples checks
+          SUMMARY_ROWS: |
+            Checkout|${{ steps.checkout.outcome || 'skipped' }}|Fetches the revision under test.
+            Setup and install|${{ steps.setup.outcome || 'skipped' }}|Sets up Node.js and pnpm, then installs from the toolkit lockfile.
+            Evaluation projects|${{ steps.examples.outcome || 'skipped' }}|Installs and checks each evaluation. See project results above.
+        run: *summarize_checks

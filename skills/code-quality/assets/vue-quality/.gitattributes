@@ -1,0 +1,8 @@
+# Keep text identical across Windows, Linux and macOS checkouts.
+* text=auto eol=lf
+
+# Hooks must be text even without a filename extension.
+.husky/** text eol=lf
+
+# Preserve visual references and screenshot baselines byte for byte.
+*.png binary

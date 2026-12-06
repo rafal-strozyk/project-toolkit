@@ -1,0 +1,20 @@
+{
+  "tests": 7,
+  "specs": 3,
+  "typecheck": "passed",
+  "mutations": [
+    {
+      "mutation": "remove-availability",
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "mutation": "freeze-input-products",
+      "exitCode": 1,
+      "detected": true
+    }
+  ],
+  "stagedUserChangePreserved": true,
+  "commitsCreated": 0,
+  "independentEvaluation": false
+}

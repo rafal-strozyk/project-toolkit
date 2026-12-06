@@ -1,0 +1,105 @@
+# Propozycje rozwoju project-toolkit
+
+Materiał do omówienia przy planowaniu rozwoju. Priorytety i nakład są orientacyjne.
+Przyjęcie propozycji do dokumentu nie oznacza zgody na implementację.
+
+## Wysoki priorytet
+
+### Ręczna adopcja offline
+
+- **Problem i korzyść.** W próbach adopcji potwierdziliśmy weryfikację materiałów
+  z checkoutu i z rozpakowanego wydania. Odbiorca bez sieci potrzebuje instrukcji
+  wyboru materiałów, kopiowania, zapisu pochodzenia i przejścia tych kontroli offline.
+- **Nakład i zależności.** Średni. Z wyprzedzeniem zapisać zaufane SHA-256 ZIP-a
+  i manifestu z oficjalnego wydania. Offline zweryfikować manifest przed
+  odczytem, oryginalny ZIP przed rozpakowaniem i osobno pliki skopiowane do
+  projektu. Przejść całą próbę w projekcie tymczasowym.
+- **Ryzyko i zgodność.** Suma i plik z tego samego niezaufanego źródła mogą
+  wyglądać na zgodne. Instrukcja uzupełni dotychczasową adopcję i zachowa
+  obecny format artefaktów.
+
+### Synchronizacja przed rozpoczęciem pracy agenta
+
+- **Problem i korzyść.** Nieaktualna lokalna referencja remote może ukryć
+  rozbieżność historii. Wczesne wykrycie pozwoli uzgodnić sposób synchronizacji.
+- **Nakład i zależności.** Mały. W skillu Git opisać kontrolę stanu roboczego,
+  gałęzi i upstreamu oraz odświeżanie referencji w ramach uprawnień. Określić,
+  czy lokalna gałąź jest przed, za lub rozeszła się ze zdalną.
+- **Ryzyko i zgodność.** Przy braku dostępu lub upstreamu zgłosić ograniczenie.
+  Przy rozbieżności zachować zmiany użytkownika oraz uzgodnić dalszą operację
+  przed pull, merge, rebase, resetem lub stashem. Nie zmienia to formatu
+  materiałów toolkitu.
+
+## Średni priorytet
+
+### Raport aktualizacji upstream
+
+- **Problem i korzyść.** Nowa rewizja upstream sama nie wskazuje, które
+  materiały toolkitu wymagają przeglądu. Raport ma pokazywać rzeczywiste zmiany.
+- **Nakład i zależności.** Średni. Na podstawie przypiętych rewizji z
+  [manifestu](upstream/manifest.json) porównywać importowane katalogi,
+  referencje i licencje. Porządkować dodane, zmienione i usunięte pliki,
+  rewizje i błędy dostępu. Zacząć od ręcznego uruchomienia, później rozważyć CI.
+- **Ryzyko i zgodność.** Błąd dostępu nie może wyglądać na pusty raport.
+  Snapshoty, rewizje i sumy pozostają przypięte do czasu osobnej aktualizacji
+  zgodnej z [procedurą upstream](skills/knowledge-maintenance/references/upstream.md).
+
+### Egzekwowanie zgód Git w środowiskach agentów
+
+- **Problem i korzyść.** Instrukcje i lokalny hook nie zapewniają samodzielnie
+  wymuszenia osobistej zgody przed commitem ani blokady pusha.
+- **Nakład i zależności.** Średni. W izolowanym repozytorium porównać reguły
+  poleceń, automatyczny przegląd zgód i warstwy uprawnień, w tym w Codexie
+  osadzonym w PhpStormie. Sprawdzić działanie wewnątrz i poza sandboxem oraz
+  przy alternatywnych sposobach uruchamiania Git.
+- **Ryzyko i zgodność.** Wyniki zależą od integracji. Przed zmianą uprawnień
+  lub ustawień użytkownika uzgodnić zakres i udokumentować potwierdzone granice
+  egzekwowania reguł.
+
+## Niski priorytet
+
+### Materiały dla Codexa, Claude i Cursora
+
+- **Problem i korzyść.** Odbiorcy potrzebują pomocy w konfiguracji agentów,
+  instrukcjach projektowych, uprawnieniach, integracjach i diagnostyce.
+- **Nakład i zależności.** Średni lub duży. Przejrzeć oficjalne materiały i
+  skille upstream, w tym niedystrybuowany obecnie `openai-docs`. Wybrać
+  import, własny skill lub referencję. Dla przyjętych materiałów uzupełnić
+  katalog, README, pochodzenie i kontrole integralności.
+- **Ryzyko i zgodność.** Funkcje i narzędzia agentów różnią się między
+  środowiskami. Przed importem sprawdzić licencję, rewizję, wymagane
+  narzędzia i samowystarczalność materiału.
+
+### Wydania poprawkowe ze starszej linii
+
+- **Problem i korzyść.** Po wydaniu `v1.1.0` może pojawić się potrzeba
+  wypuszczenia poprawki dla `v1.0.0` bez przenoszenia nowych funkcji do tej linii.
+- **Nakład i zależności.** Średni, przy pierwszej takiej potrzebie. Przykładowo
+  utworzyć `release/1.0.x` od `v1.0.0`, zmergować poprawkę przez PR i
+  otagować sprawdzony commit jako `v1.0.1`. Rozszerzyć CI i kontrolę tagu,
+  aby sprawdzała właściwą linię wydania.
+- **Ryzyko i zgodność.** Weryfikować, że poprawka spełnia zasady wydania PATCH.
+  Gdy błąd występuje również na `main`, przenieść poprawkę osobnym PR-em.
+
+## Propozycje zależne od wersji
+
+### VeeValidate 5 i Zod 4
+
+- **Problem i korzyść.** Obecne materiały korzystają z VeeValidate 4 i Zod 3.
+  Próba migracji pokaże, czy Zod 4 zachowuje kontrakt formularzy z przykładów.
+- **Nakład i zależności.** Średni, po stabilnym wydaniu VeeValidate 5.
+  Zweryfikować wartości domyślne, oznaczenia
+  wymaganych pól i błędy formularzy oraz przykłady Orval i kontraktów API.
+  Po udanej próbie zaktualizować skille, przykłady, lockfile’e i listę wersji.
+- **Ryzyko i zgodność.** Zmiana głównych wersji może zmienić kontrakt istniejących
+  formularzy. Opisać wymagania migracji i zakres zgodności.
+  [Przewodnik migracji VeeValidate](https://vee-validate.logaretm.com/v5/guide/migration/).
+
+### Kontrola deklaracji ESLinta po aktualizacji Antfu
+
+- **Problem i korzyść.** Antfu 10.0.0 zgłasza błędy w deklaracjach. Ponowienie
+  próby bez `skipLibCheck` pozwoli ocenić powrót do pełniejszej kontroli typów.
+- **Nakład i zależności.** Mały po aktualizacji Antfu. Uruchomić
+  [kontrole biblioteki](README.md#sprawdzenie) na nowej wersji.
+- **Ryzyko i zgodność.** Mogą ujawnić się błędy innych deklaracji. Ocenę
+  zgodności oprzeć na wynikach całej kontroli, także dla przykładów.

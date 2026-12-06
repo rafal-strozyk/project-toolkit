@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "https://github.com/rafal-strozyk/project-toolkit.git",
+    "commit": "0000000000000000000000000000000000000000"
+  },
+  "selection": {
+    "skills": ["axios", "code-quality", "pnpm"],
+    "optionalUpstream": []
+  },
+  "materials": [
+    {
+      "source": "skills/api-contracts",
+      "destination": "skills/api-contracts",
+      "mode": "copy"
+    },
+    {
+      "source": "skills/axios",
+      "destination": "skills/axios",
+      "mode": "copy"
+    },
+    {
+      "source": "skills/code-quality",
+      "destination": "skills/code-quality",
+      "mode": "copy"
+    },
+    {
+      "source": "skills/pnpm",
+      "destination": "skills/pnpm",
+      "mode": "copy"
+    },
+    {
+      "source": "upstream/antfu/pnpm",
+      "destination": "upstream/antfu/pnpm",
+      "mode": "copy"
+    },
+    {
+      "source": "skills/code-quality/assets/vue-quality/eslint.config.js",
+      "destination": "eslint.config.js",
+      "mode": "adaptation",
+      "reason": "Odbiorca rozszerza profil o wykluczenia własnych plików generowanych.",
+      "checks": ["pnpm lint:eslint"]
+    }
+  ]
+}
