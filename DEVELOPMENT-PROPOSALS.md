@@ -56,6 +56,26 @@ Przyjęcie propozycji do dokumentu nie oznacza zgody na implementację.
   lub ustawień użytkownika uzgodnić zakres i udokumentować potwierdzone granice
   egzekwowania reguł.
 
+### Automatyczne sortowanie klas Tailwinda
+
+- **Problem i korzyść.** Różna kolejność klas utrudnia przegląd zmian i powoduje
+  zbędne różnice w kodzie. Rozszerzyć materiały Tailwinda i jakości kodu o
+  deterministyczne sortowanie przez `prettier-plugin-tailwindcss`.
+- **Nakład i zależności.** Średni. Przygotować konfigurację uwzględniającą
+  arkusz wejściowy Tailwinda 4 i lokalne tokeny. Dla profilu, w którym ESLint
+  odpowiada za Vue SFC i TypeScript, rozważyć regułę korzystającą z publicznego
+  API sortera pluginu, bez formatowania całych plików Prettierem. Opisać obsługę
+  `class`, `:class` i funkcji łączących klasy oraz jawne ograniczenia.
+  Dodać przykład integracji z lint-staged: autofix konkretnych staged plików
+  przez ESLint lub Prettiera zgodnie z przyjętym podziałem rozszerzeń,
+  z osobną kontrolą kolejności bez zapisu w CI.
+- **Ryzyko i zgodność.** Sprawdzić zgodność wersji Tailwinda, Prettiera i API
+  sortera oraz brak konfliktów z regułami ESLinta. Zachować backup i częściowy
+  staging lint-staged. Próby powinny obejmować klasy dynamiczne, warianty,
+  cytowanie, idempotencję i brak zmian niezwiązanych z sortowaniem.
+  Narzędzie proponować projektom korzystającym z Tailwinda, z zachowaniem
+  ich istniejącej konfiguracji formatowania.
+
 ## Niski priorytet
 
 ### Materiały dla Codexa, Claude i Cursora
