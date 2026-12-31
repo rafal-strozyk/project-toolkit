@@ -1,0 +1,20 @@
+skills/testing/references/conventions.md
+  s_962ed4edbbd1c3::t_311835166d7498 23-30
+  s_962ed4edbbd1c3::t_2b50bcea77de68 21-22,31-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "76804f0a5ba2a32a43d0c1c9dce72dbf8b0cc579",
+  "prompts": {},
+  "sessions": {
+    "s_962ed4edbbd1c3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c951-dc18-7201-b37a-64a3afa34053",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "rafal-strozyk <rafal.strozyk@onet.pl>"
+    }
+  }
+}
