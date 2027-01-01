@@ -1,0 +1,27 @@
+.github/pull_request_template.md
+  s_0223f9d2762f85::t_e5dfc8daed75fe 1-34
+.github/ISSUE_TEMPLATE/bug.yml
+  s_0223f9d2762f85::t_e5dfc8daed75fe 1-63
+.github/ISSUE_TEMPLATE/investigation.yml
+  s_0223f9d2762f85::t_e5dfc8daed75fe 1-56
+.github/ISSUE_TEMPLATE/enhancement.yml
+  s_0223f9d2762f85::t_e5dfc8daed75fe 1-70
+.github/ISSUE_TEMPLATE/config.yml
+  s_0223f9d2762f85::t_e5dfc8daed75fe 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8b125bc6f9702260f5629cf05fb98717eabf040d",
+  "prompts": {},
+  "sessions": {
+    "s_0223f9d2762f85": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2d36c-7b61-7250-be17-2d8da539fe64",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": null
+    }
+  }
+}
