@@ -44,6 +44,49 @@ Przyjęcie propozycji do dokumentu nie oznacza zgody na implementację.
   Snapshoty, rewizje i sumy pozostają przypięte do czasu osobnej aktualizacji
   zgodnej z [procedurą upstream](skills/knowledge-maintenance/references/upstream.md).
 
+### Skill raportowania testów w CI/CD
+
+- **Problem i korzyść.** Skill `ci` opisuje bramki, zależności jobów i
+  przechowywanie artefaktów, ale nie daje agentowi wystarczająco jawnego,
+  ogólnego wzorca tworzenia czytelnego raportu testów w `GITHUB_STEP_SUMMARY`
+  ani jego odpowiednika w innym systemie CI. Agent powinien móc na tej
+  podstawie zaprojektować raport dopasowany do projektu, a nie kopiować
+  bezrefleksyjnie wariant Playwrighta.
+- **Nakład i zależności.** Średni. Rozszerzyć istniejący skill `ci` o osiągalną
+  z jego wejścia referencję, np. `skills/ci/references/test-reporting.md`.
+  Referencja ma być neutralna względem runnera i narzędzia testowego oraz
+  zawierać: (1) cel i granice krótkiego summary, logu i artefaktu; (2) model
+  raportu joba z tabelą etapów, statusem `passed`, `failed`, `skipped`,
+  `cancelled` i informacją o wyniku końcowym; (3) model raportu testów z
+  `total`, `passed`, `failed`, `skipped`, `todo`, `flaky`, błędami uruchomienia
+  i czasem; (4) wzorzec `<details>/<summary>` dla listy plików i przypadków;
+  (5) zasady raportowania po błędzie, w tym zachowanie raportu bez zmiany kodu
+  wyjścia testów; (6) wybór między summary, JUnit/innym raportem maszynowym
+  oraz artefaktem HTML, trace, screenshotów lub logów; (7) sposób adaptacji do
+  istniejącego JSON/JUnit/reportera zamiast wymuszania nowego formatu;
+  (8) minimalny pseudokod lub przykłady Markdowna i konfiguracji CI.
+  W referencji wyraźnie oddzielić wymagania technologii, konwencje toolkitu i
+  rekomendacje. Uwzględnić macierz jobów, retry/flaky, brak raportu,
+  `failure`/`skipped`/`cancelled`, unikalne nazwy artefaktów oraz neutralne,
+  względne ścieżki bez sekretów i rzeczywistych ścieżek lokalnych.
+  Zainspirować się, lecz nie kopiować bez uzasadnienia, obecnym
+  [`ci.yml`](.github/workflows/ci.yml), tabelą i sekcjami rozwijanymi w
+  [`check-evaluations.mjs`](scripts/check-evaluations.mjs) oraz tabelą
+  Playwrighta w
+  [`playwright-summary.ts`](skills/ci/assets/github-actions/scripts/ci/playwright-summary.ts).
+  W opisie wskazać, że te trzy materiały są przykładami repozytorium, a nowa
+  referencja ma umożliwiać agentowi zaprojektowanie lepszego wariantu dla
+  Vitest, JUnit, Playwrighta lub innego reportera. Dodać link z
+  `skills/ci/SKILL.md`; jeśli pojawi się nowy samodzielny skill, uzupełnić
+  także `README.md` i `catalog.json`.
+- **Ryzyko i zgodność.** Summary nie może maskować nieudanego joba, mylić
+  braku raportu z sukcesem ani ujawniać sekretów. Raport ma pozostać użyteczny
+  po przerwaniu i awarii, ale nie wolno obiecywać pól, których używany
+  reporter nie dostarcza. Przed zakończeniem sprawdzić, że wszystkie linki są
+  osiągalne, przykłady są zgodne z aktualnymi wersjami API i konfiguracją
+  repozytorium, a zmiana przechodzi `pnpm validate:skills`, `pnpm format:check`
+  i `pnpm lint:markdown`.
+
 ### Egzekwowanie zgód Git w środowiskach agentów
 
 - **Problem i korzyść.** Instrukcje i lokalny hook nie zapewniają samodzielnie
