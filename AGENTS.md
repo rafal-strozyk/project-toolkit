@@ -1,6 +1,7 @@
 # Praca z biblioteką
 
 Przy planowaniu rozwoju biblioteki zajrzyj do [propozycji rozwoju](DEVELOPMENT-PROPOSALS.md).
+Przy rozwijaniu biblioteki stosuj [przewodnik rozwoju](DEVELOPMENT-WORKFLOW.md).
 
 Przy doborze materiałów do projektu zacznij od [przewodnika adopcji](ADOPTION-GUIDE.md).
 Skorzystaj z [indeksu w README](README.md#katalog-materiałów) i [katalogu](catalog.json).

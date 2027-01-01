@@ -65,6 +65,11 @@ Sposób pobrania paczki i zakres kopiowania opisuje [przewodnik adopcji](ADOPTIO
 [Szablon decyzji projektu](templates/project-decisions.md) pomaga opisać wybór;
 projekt może dostosować go do własnych decyzji.
 
+## Rozwój biblioteki
+
+Od wyboru propozycji po przegląd i scalenie zmian prowadzi
+[przewodnik rozwoju biblioteki](https://github.com/rafal-strozyk/project-toolkit/blob/main/DEVELOPMENT-WORKFLOW.md).
+
 ## Sprawdzenie
 
 [Wersje testowane przez toolkit](tested-versions.json) obejmują biblioteki

@@ -3,4 +3,5 @@
 /AGENTS.md export-ignore
 /RELEASE-GUIDE.md export-ignore
 /DEVELOPMENT-PROPOSALS.md export-ignore
+/DEVELOPMENT-WORKFLOW.md export-ignore
 /scripts/check-release-import.py export-ignore
