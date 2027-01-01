@@ -1,0 +1,56 @@
+name: Analiza techniczna
+description: Zaplanuj próbę zgodności lub eksperyment przed decyzją o wdrożeniu.
+labels: [investigation]
+body:
+  - type: markdown
+    attributes:
+      value: Usuń z opisu, logów i załączników sekrety, loginy, prywatne adresy i rzeczywiste ścieżki lokalne.
+  - type: textarea
+    id: question
+    attributes:
+      label: Pytanie badawcze
+      description: Na jakie konkretne pytanie ma odpowiedzieć próba?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Kontekst i uzasadnienie
+      description: Od wyniku jakiej próby zależy dalsza decyzja?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Zakres eksperymentu
+      description: Wskaż wersje, środowiska i scenariusze do sprawdzenia.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Kryteria podjęcia decyzji
+      description: Jakie wyniki uzasadnią wdrożenie, odłożenie lub odrzucenie rozwiązania?
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Metoda weryfikacji
+      description: Jak przeprowadzisz próbę i porównasz wyniki?
+    validations:
+      required: false
+  - type: textarea
+    id: risks
+    attributes:
+      label: Ograniczenia i ryzyka
+      description: Co może ograniczyć wiarygodność wyniku?
+    validations:
+      required: false
+  - type: textarea
+    id: links
+    attributes:
+      label: Powiązane materiały
+      description: Podaj odnośniki do propozycji, dokumentacji lub wcześniejszych prób.
+    validations:
+      required: false

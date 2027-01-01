@@ -1,0 +1,63 @@
+name: Zgłoszenie błędu
+description: Opisz błąd narzędzia, przykładu lub instrukcji dla agenta.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Usuń z opisu, logów i załączników sekrety, loginy, prywatne adresy i rzeczywiste ścieżki lokalne.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Opis problemu
+      description: Komu i w czym przeszkadza błąd?
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: Dotknięty materiał lub obszar
+      description: Podaj nazwę skilla, względną ścieżkę lub sekcję dokumentu.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Sposób odtworzenia
+      description: Podaj minimalne kroki, polecenia lub treść zadania dla agenta.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Oczekiwane zachowanie
+      description: Jaki wynik potwierdzi poprawkę?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Rzeczywiste zachowanie
+      description: Co się wydarzyło? Przytocz istotny fragment komunikatu.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Wersja toolkitu lub commit
+      description: Podaj tag wydania lub SHA.
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: Środowisko i wersje zależności
+      description: Uwzględnij tylko elementy istotne dla odtworzenia błędu.
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Dodatkowe informacje
+      description: Wskaż np. ostatnią działającą wersję lub powiązane issue.
+    validations:
+      required: false

@@ -4,4 +4,6 @@
 /RELEASE-GUIDE.md export-ignore
 /DEVELOPMENT-PROPOSALS.md export-ignore
 /DEVELOPMENT-WORKFLOW.md export-ignore
+/.github/ISSUE_TEMPLATE export-ignore
+/.github/pull_request_template.md export-ignore
 /scripts/check-release-import.py export-ignore

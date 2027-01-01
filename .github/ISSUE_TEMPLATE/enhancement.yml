@@ -1,0 +1,70 @@
+name: Rozwój biblioteki
+description: Zaproponuj zmianę skilla, dokumentacji, narzędzia lub importu upstream.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Usuń z opisu, logów i załączników sekrety, loginy, prywatne adresy i rzeczywiste ścieżki lokalne.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem i kontekst
+      description: Komu i w jakiej sytuacji brakuje obecnego rozwiązania?
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Oczekiwany rezultat
+      description: Co odbiorca będzie mógł zrobić po zmianie?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Zakres zmian
+      description: Wskaż materiały i działania objęte zadaniem.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Kryteria akceptacji
+      description: Wymień obserwowalne warunki zakończenia zadania.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Plan weryfikacji
+      description: Jak sprawdzisz kryteria, w tym zachowanie w razie błędu?
+    validations:
+      required: true
+  - type: textarea
+    id: exclusions
+    attributes:
+      label: Poza zakresem
+      description: Co świadomie odkładasz?
+    validations:
+      required: false
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proponowane rozwiązanie
+      description: Opisz istotne kroki techniczne i ich kolejność.
+    validations:
+      required: false
+  - type: textarea
+    id: risks
+    attributes:
+      label: Ryzyka i zależności
+      description: Co może wpłynąć na zgodność lub kolejność prac?
+    validations:
+      required: false
+  - type: textarea
+    id: links
+    attributes:
+      label: Powiązane materiały
+      description: Podaj odnośniki do propozycji, issue lub dokumentacji.
+    validations:
+      required: false
