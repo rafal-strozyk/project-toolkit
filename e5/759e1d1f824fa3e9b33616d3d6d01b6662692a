@@ -1,0 +1,24 @@
+skills/ci/SKILL.md
+  s_a634c754d5c7d4::t_ccff01f7d3f177 24-26
+skills/ci/references/test-reporting.md
+  s_a634c754d5c7d4::t_d3bfdddf2463f0 54-69,74,85,156-158,169-200,203-209,215-216,227-246,255
+  s_a634c754d5c7d4::t_16d5f6e2725913 70-73,80-84
+  s_a634c754d5c7d4::t_ccff01f7d3f177 1-19,25-33,36-53,75-79,86-155,159-168,201-202,210-214,217-226,247-254,256-260
+  s_a634c754d5c7d4::t_3ad30750f2edc5 20-24,34-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e5759e1d1f824fa3e9b33616d3d6d01b6662692a",
+  "prompts": {},
+  "sessions": {
+    "s_a634c754d5c7d4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2d37e-d325-7c71-9659-5d3ff01a8c2d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "rafal-strozyk <rafal.strozyk@onet.pl>"
+    }
+  }
+}
