@@ -21,6 +21,9 @@ przeznaczony do publikacji nie powinien być budowany ponownie po testach.
 - Określ timeout, retencję, brak artefaktu oraz anulowanie nieaktualnych przebiegów.
   Rerun i powtórna publikacja wymagają sprawdzenia pochodzenia wyniku.
 
+Przy projektowaniu podsumowania joba, interpretacji wyników lub zachowaniu
+diagnostyki po błędzie przeczytaj [raportowanie testów](references/test-reporting.md).
+
 Dobierz referencję: [GitHub Actions i przykład](references/github-actions.md),
 [oczekiwanie i artefakty między workflowami](references/cross-workflow.md).
 Publikację i kontrolę wdrożenia opisuje osobny skill delivery, jeśli został wybrany.
