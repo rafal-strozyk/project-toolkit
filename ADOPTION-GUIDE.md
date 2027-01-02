@@ -215,6 +215,17 @@ wpisy zmieniają sposób pracy. Treść kopii skilla pozostaje zgodna z przypię
 rewizją. Przy aktualizacji przejrzyj odwołania do reguł i sprawdź, czy
 odstępstwa są nadal potrzebne.
 
+## Organizacja testów E2E
+
+Jeśli projekt przyjął [konwencję E2E](skills/testing/references/conventions.md#testy-e2e)
+ze skilla `testing`, dodaj do jego `AGENTS.md` poniższą dyrektywę.
+Dopasuj ścieżki do lokalnej kopii skilla i pliku decyzji odbiorcy.
+
+> Przed dodaniem testu E2E sprawdź zakres przyjętej konwencji i odstępstwa
+> w `PROJECT-DECISIONS.md`. W przyjętym zakresie grupuj testy według obszarów
+> zgodnie z sekcją „Testy E2E” w `skills/testing/references/conventions.md`.
+> W pozostałym zakresie zachowaj dotychczasową strukturę projektu.
+
 ## Zamknij partię i zapisz punkt wznowienia
 
 Jeśli użytkownik przyjmuje zasadę prowadzenia jednego wątku naraz, zapisz ją

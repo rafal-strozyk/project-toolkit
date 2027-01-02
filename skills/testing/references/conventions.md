@@ -1,8 +1,9 @@
 # Nasza konwencja organizacji testów
 
-Jeśli projekt nie ma jeszcze ustalonej struktury testów, domyślnie zaproponuj
-lustrzany układ `tests/` względem `src/`. W istniejącym projekcie zachowaj
-przyjętą strukturę. Konwencja obowiązuje po jawnym przyjęciu przez projekt.
+Zachowaj przyjętą strukturę projektu. Jeśli projekt nie ma ustalonego układu,
+zaproponuj poniższe zasady. Stosuj je w zakresie jawnie przyjętym przez projekt.
+
+## Testy jednostkowe
 
 Testy jednostkowe w tests/ odwzorowują src/, np. src/utils/formatPrice.ts →
 tests/utils/formatPrice.spec.ts. Nie umieszczaj ich obok źródeł. Główne
@@ -13,8 +14,32 @@ W module z kilkoma testowanymi funkcjami grupuj przypadki w zagnieżdżonych
 użyj `describe('toDateTimeISO', ...)` i `describe('toPolishLocaleDate', ...)`.
 Dla jednej funkcji przypadki mogą być bezpośrednio w głównym `describe`.
 
-E2E w tests/e2e/ mają rozszerzenie .e2e.ts i opisują cele użytkownika.
-Raporty wizualne zbieraj oddzielnie od testów funkcjonalnych.
+## Testy E2E
+
+Grupuj scenariusze według funkcji dostępnych użytkownikowi. Jeden cel może
+obejmować kilka komponentów, dlatego w `tests/e2e/<obszar>/<temat>.e2e.ts`
+wybierz obszar według celu scenariusza. Przykładowo filtrowanie katalogu
+pozostaje w `catalog/filters.e2e.ts`, nawet gdy wymaga otwarcia wspólnego dialogu.
+
+```text
+tests/e2e/
+├── account/
+│   └── dialog.e2e.ts
+├── catalog/
+│   ├── filters.e2e.ts
+│   └── map.e2e.ts
+├── helpers/
+│   └── addPhotos.ts
+└── visual/
+    └── catalog-ab.e2e.ts
+```
+
+Twórz katalogi w miarę potrzeb. Operacje wspólne dla kilku obszarów umieszczaj
+w `helpers/` bez rozszerzenia testowego. Osobne porównania wizualne możesz
+wydzielić do `visual/`. Raporty wizualne zbieraj oddzielnie od funkcjonalnych.
+Zobacz [wybór obszaru i migrację w Playwright](e2e.md).
+
+## Konfiguracja i importy
 
 Po przyjęciu dopasuj globy runnerów i typecheck tak, by każdy spec był zbierany
 raz przez właściwy runner. Alias importów i komendy wynikają z projektu.
