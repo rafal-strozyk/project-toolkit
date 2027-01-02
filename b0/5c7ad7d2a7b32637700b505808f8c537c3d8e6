@@ -1,0 +1,24 @@
+skills/testing/references/e2e.md
+  s_d2aea96a846a7d::t_25590d946b2a2c 20-41,44-50,53-54
+  s_d2aea96a846a7d::t_89f0cc8722515e 42-43,51-52
+skills/testing/references/conventions.md
+  s_d2aea96a846a7d::t_25590d946b2a2c 3-6,17-42
+ADOPTION-GUIDE.md
+  s_d2aea96a846a7d::t_37dc8dcad1bd61 218-228
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b05c7ad7d2a7b32637700b505808f8c537c3d8e6",
+  "prompts": {},
+  "sessions": {
+    "s_d2aea96a846a7d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2d636-e96f-7af2-87b1-c57420d48079",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "rafal-strozyk <rafal.strozyk@onet.pl>"
+    }
+  }
+}
