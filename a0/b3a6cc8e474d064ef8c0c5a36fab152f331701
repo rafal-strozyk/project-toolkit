@@ -1,0 +1,12 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a0b3a6cc8e474d064ef8c0c5a36fab152f331701",
+  "prompts": {},
+  "humans": {
+    "h_9b52d6d2167885": {
+      "author": "rafal-strozyk <rafal.strozyk@onet.pl>"
+    }
+  }
+}
